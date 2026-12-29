@@ -4,6 +4,9 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+### Geändert
+- README nennt jetzt das Originalprojekt `claude-garmin` von Jack-Abyss und stellt klar, dass dies kein offizielles Garmin-Produkt ist.
+
 ## [1.3.0] – 2026-12-20
 
 ### Neu

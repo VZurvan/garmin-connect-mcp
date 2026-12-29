@@ -89,6 +89,16 @@ python -m pytest tests
 - **Branches:** `main` ← Merge `develop` ← neue Features. Neue Arbeit wird direkt auf `develop` committet, `main` enthält nur veröffentlichte Versionen und bekommt nur den Release-PR von `develop`.
 - **Daten:** keine Passwörter, Tokens oder echten Trainingsdaten im Repo.
 
-## Lizenz und Dank
+## Rechtlicher Hinweis
 
-[MIT](LICENSE). Danke an [cyberjunky/python-garminconnect](https://github.com/cyberjunky/python-garminconnect) und [Anthropic](https://www.anthropic.com/) für Claude Desktop und MCP.
+Dies ist ein privates, **inoffizielles** Projekt. Es gehört nicht zu Garmin und wird von Garmin weder unterstützt noch geprüft. „Garmin“ und „Garmin Connect“ sind Marken von Garmin Ltd. oder ihren Tochtergesellschaften.
+
+Die normale Anmeldung nutzt keine offizielle Schnittstelle (API) von Garmin. Sie kann deshalb jederzeit ausfallen, wenn Garmin etwas ändert. Der offizielle Weg mit weniger Daten ist der [persönliche API-Schlüssel](docs/API-SCHLUESSEL.md). Du nutzt den Server auf eigene Verantwortung und nur mit deinem eigenen Konto.
+
+Die Auswertungen ersetzen keinen ärztlichen Rat.
+
+## Herkunft, Lizenz und Dank
+
+Dieses Projekt baut auf [claude-garmin](https://github.com/Jack-Abyss/claude-garmin) von Jack-Abyss auf. Dazugekommen sind unter anderem die Trainingschronik, die Installation per Doppelklick, weitere Tools, Tests und automatische Releases.
+
+Original und Erweiterungen stehen unter der [MIT-Lizenz](LICENSE). Danke an Jack-Abyss für die Grundlage, an [cyberjunky/python-garminconnect](https://github.com/cyberjunky/python-garminconnect) für den Zugang zu Garmin Connect und an [Anthropic](https://www.anthropic.com/) für Claude Desktop und MCP.
