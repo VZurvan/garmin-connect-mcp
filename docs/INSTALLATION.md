@@ -20,7 +20,7 @@ Works on **Windows and macOS**. No terminal, no Python setup, no config files.
 
 ## Manual install (Claude Code, ChatGPT desktop or when the extension does not start)
 
-The `.mcpb` extension is the only installer. If you want to run the server yourself (for example for Claude Code or another MCP client), set it up by hand. You need Python 3.11+ (or [`uv`](https://docs.astral.sh/uv/)) and the project folder ([zip](https://github.com/VZurvan/garmin-connect-mcp/archive/refs/heads/main.zip) or `git clone`).
+The `.mcpb` extension is the only installer. If you want to run the server yourself (for example for Claude Code or another MCP client), set it up by hand. You need Python 3.12+ (or [`uv`](https://docs.astral.sh/uv/)) and the project folder ([zip](https://github.com/VZurvan/garmin-connect-mcp/archive/refs/heads/main.zip) or `git clone`).
 
 Use either the extension **or** the manual setup, not both, otherwise Claude shows two Garmin connectors.
 

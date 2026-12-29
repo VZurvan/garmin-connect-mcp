@@ -4,7 +4,7 @@
 
 ## Tech stack
 
-- Python 3.11+
+- Python 3.12+
 - [`mcp`](https://github.com/modelcontextprotocol/python-sdk) — official MCP SDK
 - [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) — Garmin Connect wrapper
 - [`curl_cffi`](https://github.com/lexiforest/curl_cffi) — required for TLS fingerprinting against Garmin

@@ -6,6 +6,7 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ### Geändert
 - README nennt jetzt das Originalprojekt `claude-garmin` von Jack-Abyss und stellt klar, dass dies kein offizielles Garmin-Produkt ist.
+- Der Server braucht jetzt mindestens Python 3.12, `garminconnect` 0.3.23 und `curl_cffi` 0.15. Mit Python 3.11 wurde sonst eine alte Version von `garminconnect` mit bekannter Sicherheitslücke (CVE-2026-54447) installiert. In Claude Desktop musst du dafür nichts tun.
 
 ## [1.3.0] – 2026-12-20
 

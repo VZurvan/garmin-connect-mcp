@@ -34,7 +34,7 @@
 - Garmin rate-limits. Wait 5-10 minutes before retrying. Tools fetch in parallel but moderately — this usually only happens during heavy testing.
 
 **`pip install` fails on `curl_cffi`**
-- Make sure you have Python 3.11+ (not 3.9 or earlier). `python --version` should say 3.11.x, 3.12.x, or 3.13.x.
+- Make sure you have Python 3.12+ (not 3.11 or earlier). `python --version` should say 3.12.x or newer.
 
 ---
 
