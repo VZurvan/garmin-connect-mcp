@@ -32,3 +32,58 @@ logging.basicConfig(
 log = logging.getLogger("garmin-mcp")
 
 mcp = FastMCP("garmin")
+
+
+# ---------------------------------------------------------------------------
+# Stale login self-healing
+# ---------------------------------------------------------------------------
+# The Garmin client is cached for the life of the server (auth._client). When
+# Garmin revokes its tokens while the server runs (for example because another
+# program refreshed the shared token store in ~/.garminconnect), every call
+# fails with "API Error 401" until a restart, and the auto fallback to the
+# personal API key never happens. Every tool therefore resets the cached client
+# once on such an error and retries: the retry re-reads the token store, or
+# falls back to the personal API key in auto mode.
+
+import functools  # noqa: E402
+
+_AUTH_FAILURE_NAMES = {"GarminConnectAuthenticationError"}
+
+
+def _is_auth_failure(e: BaseException) -> bool:
+    name = type(e).__name__
+    if name in _AUTH_FAILURE_NAMES:
+        return True
+    return name == "GarminConnectConnectionError" and "401" in str(e)
+
+
+_register_tool = mcp.tool
+
+
+def _tool_with_auth_retry(*dargs, **dkwargs):
+    register = _register_tool(*dargs, **dkwargs)
+
+    def decorator(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            try:
+                return fn(*args, **kwargs)
+            except Exception as e:
+                from . import auth  # lazy: auth imports this module
+
+                if not _is_auth_failure(e) or auth._client is None:
+                    raise
+                log.warning(
+                    "Garmin rejected the cached login (%s); resetting the "
+                    "client and retrying once",
+                    type(e).__name__,
+                )
+                auth._client = None
+                return fn(*args, **kwargs)
+
+        return register(wrapper)
+
+    return decorator
+
+
+mcp.tool = _tool_with_auth_retry
